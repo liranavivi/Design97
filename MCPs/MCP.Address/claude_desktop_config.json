@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "address": {
+      "command": "dotnet",
+      "args": ["run", "--project", "MCPs/MCP.Address/MCP.Address.csproj"],
+      "env": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      }
+    }
+  }
+}

@@ -1,0 +1,38 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: design959-delivery-manager
+  namespace: design959-infrastructure
+  labels:
+    app: design959-delivery-manager
+    component: manager
+    project: design959
+    manager-type: delivery
+    service-type: internal
+    port-forward: "enabled"
+  annotations:
+    port-forward.design959.io/ports: "5150"
+    port-forward.design959.io/description: "Delivery Manager API access"
+    service.alpha.kubernetes.io/tolerate-unready-endpoints: "true"
+spec:
+  type: ClusterIP
+  ports:
+  - port: 5150
+    targetPort: 5150
+    protocol: TCP
+    name: http
+  selector:
+    app: design959-delivery-manager
+  sessionAffinity: None
+  
+---
+apiVersion: v1
+kind: Endpoints
+metadata:
+  name: design959-delivery-manager
+  namespace: design959-infrastructure
+  labels:
+    app: design959-delivery-manager
+    component: manager
+    project: design959
+# Endpoints will be automatically populated by Kubernetes based on pod readiness

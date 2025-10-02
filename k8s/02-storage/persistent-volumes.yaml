@@ -1,0 +1,169 @@
+# MongoDB Storage
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: design959-mongodb-data-pvc
+  namespace: design959-infrastructure
+  labels:
+    project: design959
+    component: database
+    service: mongodb
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+  storageClassName: hostpath
+
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: design959-mongodb-config-pvc
+  namespace: design959-infrastructure
+  labels:
+    project: design959
+    component: database
+    service: mongodb
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 1Gi
+  storageClassName: hostpath
+
+---
+# RabbitMQ Storage
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: design959-rabbitmq-data-pvc
+  namespace: design959-infrastructure
+  labels:
+    project: design959
+    component: message-broker
+    service: rabbitmq
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 5Gi
+  storageClassName: hostpath
+
+---
+# Zookeeper Storage
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: design959-zookeeper-data-pvc
+  namespace: design959-infrastructure
+  labels:
+    project: design959
+    component: coordination
+    service: zookeeper
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 2Gi
+  storageClassName: hostpath
+
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: design959-zookeeper-logs-pvc
+  namespace: design959-infrastructure
+  labels:
+    project: design959
+    component: coordination
+    service: zookeeper
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 2Gi
+  storageClassName: hostpath
+
+---
+# Kafka Storage
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: design959-kafka-data-pvc
+  namespace: design959-infrastructure
+  labels:
+    project: design959
+    component: streaming
+    service: kafka
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+  storageClassName: hostpath
+
+---
+# Elasticsearch Storage
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: design959-elasticsearch-data-pvc
+  namespace: design959-infrastructure
+  labels:
+    project: design959
+    component: search
+    service: elasticsearch
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 20Gi
+  storageClassName: hostpath
+
+---
+# Prometheus Storage
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: design959-prometheus-data-pvc
+  namespace: design959-infrastructure
+  labels:
+    project: design959
+    component: metrics
+    service: prometheus
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+  storageClassName: hostpath
+
+---
+# Grafana Storage
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: design959-grafana-data-pvc
+  namespace: design959-infrastructure
+  labels:
+    project: design959
+    component: dashboard
+    service: grafana
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 2Gi
+  storageClassName: hostpath
+
+

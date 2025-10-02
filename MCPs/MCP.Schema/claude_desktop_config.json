@@ -1,0 +1,14 @@
+{
+    "mcpServers":  {
+                       "schema-manager":  {
+                                              "args":  [
+
+                                                       ],
+                                              "env":  {
+                                                          "ASPNETCORE_ENVIRONMENT":  "Development"
+                                                      },
+                                              "command":  "C:\\Users\\\Administrator\\source\\repos\\Design959\\MCPs\\MCP.Schema\\bin\\Debug\\net9.0\\MCP.Schema.exe",
+                                              "cwd":  "C:\\Users\\\Administrator\\source\\repos\\Design959\\MCPs\\MCP.Schema\\bin\\Debug\\net9.0"
+                                          }
+                   }
+}

@@ -1,0 +1,32 @@
+{
+  "mcpServers": {
+    "schema-manager": {
+      "command": "C:\\Users\\Administrator\\source\\repos\\Design96\\MCPs\\MCP.Schema\\bin\\Debug\\net9.0\\MCP.Schema.exe",    
+      "args": [],
+      "env": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      },
+      "cwd": "C:\\Users\\Administrator\\source\\repos\\Design96\\MCPs\\MCP.Schema\\bin\\Debug\\net9.0"
+    },
+    "address-manager": {
+      "command": "C:\\Users\\Administrator\\source\\repos\\Design96\\MCPs\\MCP.Address\\bin\\Debug\\net9.0\\MCP.Address.exe",  
+      "args": [],
+      "env": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      },
+      "cwd": "C:\\Users\\Administrator\\source\\repos\\Design96\\MCPs\\MCP.Address\\bin\\Debug\\net9.0"
+    },
+    "elasticsearch-mcp-server": {
+      "command": "docker",
+      "args": [
+        "run", "-i", "--rm",
+        "-e", "ES_URL",
+        "docker.elastic.co/mcp/elasticsearch",
+        "stdio"
+      ],
+      "env": {
+        "ES_URL": "http://host.docker.internal:9200"
+      }
+    }
+  }
+}
